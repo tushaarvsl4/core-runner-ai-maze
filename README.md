@@ -12,7 +12,15 @@ The enemy uses two search algorithms to find a path towards the player:
 - **Depth-First Search (DFS)**
 
 Players can switch between the algorithms and observe their exploration patterns and calculated paths.
+## Screenshots
 
+### Start Screen
+![CORE RUNNER Start Screen](screenshots/Menu Screen.png)
+
+### BFS Gameplay
+![CORE RUNNER BFS Gameplay](screenshots/bfs_gameplay.png)
+### DFS Gameplay
+![CORE RUNNER BFS Gameplay](screenshots/dfs_gameplay.png)
 ## Features
 
 - Interactive maze gameplay.
