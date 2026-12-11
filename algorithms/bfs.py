@@ -2,7 +2,7 @@
 from collections import deque
 
 
-def bfs(maze, start, goal):
+def bfs(maze, start, goal, return_visited=False):
 
     # Queue stores positions waiting to be explored
     queue = deque([start])
@@ -12,6 +12,9 @@ def bfs(maze, start, goal):
 
     # Store the previous position of each cell
     parent = {start: None}
+
+    # Record exploration order
+    explored = []
 
     # Possible movement directions
     directions = [
@@ -23,8 +26,11 @@ def bfs(maze, start, goal):
 
     while queue:
 
-        # Remove the first position from the queue
+        # Remove the first position
         current = queue.popleft()
+
+        # Record explored cell
+        explored.append(current)
 
         # Check whether we reached the goal
         if current == goal:
@@ -47,7 +53,7 @@ def bfs(maze, start, goal):
             ):
                 continue
 
-            # Ignore walls and already visited cells
+            # Ignore walls and visited cells
             if maze[new_row][new_col] == "#":
                 continue
 
@@ -57,25 +63,27 @@ def bfs(maze, start, goal):
             # Mark as visited
             visited.add(neighbour)
 
-            # Remember where we came from
+            # Remember previous position
             parent[neighbour] = current
 
-            # Add neighbour to the queue
+            # Add neighbour to queue
             queue.append(neighbour)
 
-    # No route found
-    if goal not in parent:
-        return []
-
-    # Reconstruct the shortest path
+    # Reconstruct path
     path = []
-    current = goal
 
-    while current is not None:
+    if goal in parent:
 
-        path.append(current)
-        current = parent[current]
+        current = goal
 
-    path.reverse()
+        while current is not None:
+            path.append(current)
+            current = parent[current]
+
+        path.reverse()
+
+    # Return both results when requested
+    if return_visited:
+        return path, explored
 
     return path

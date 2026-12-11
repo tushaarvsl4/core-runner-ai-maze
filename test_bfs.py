@@ -1,17 +1,21 @@
 
 from game.maze import MAZE
+from algorithms.bfs import bfs
 from algorithms.dfs import dfs
 
-# Enemy's current position
 start = (5, 10)
-
-# Player's starting position
 goal = (1, 1)
 
-# Find a path using DFS
-path = dfs(MAZE, start, goal)
+# Test BFS
+bfs_path = bfs(MAZE, start, goal)
 
-print("DFS path:", path)
-print("Path length:", len(path))
-print("Start:", path[0] if path else None)
-print("Goal:", path[-1] if path else None)
+# Test DFS
+dfs_path = dfs(MAZE, start, goal)
+
+print("\n--- BFS RESULTS ---")
+print("Path:", bfs_path)
+print("Path length:", len(bfs_path))
+
+print("\n--- DFS RESULTS ---")
+print("Path:", dfs_path)
+print("Path length:", len(dfs_path))
