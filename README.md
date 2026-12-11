@@ -14,14 +14,14 @@ The enemy uses two search algorithms to find a path towards the player:
 Players can switch between the algorithms and observe their exploration patterns and calculated paths.
 ## Screenshots
 
-### Start Screen
-![CORE RUNNER Start Screen](screenshots/Menu Screen.png)
+### Menu Screen
+![CORE RUNNER Menu Screen](screenshots/Menu%20Screen.png.png)
 
 ### BFS Gameplay
-![CORE RUNNER BFS Gameplay](screenshots/bfs_gameplay.png)
+![CORE RUNNER BFS Gameplay](screenshots/bfs_gameplay.png.png)
+
 ### DFS Gameplay
-![CORE RUNNER BFS Gameplay](screenshots/dfs_gameplay.png)
-## Features
+![CORE RUNNER DFS Gameplay](screenshots/dfs_gameplay.png.png)
 
 - Interactive maze gameplay.
 - Player movement using WASD or arrow keys.
